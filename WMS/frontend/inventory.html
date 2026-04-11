@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WMS Inventory - 3D Interface</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar">
+    <div class="logo">
+      <div class="logo-icon"><i class="fa-solid fa-cube"></i></div>
+      WMS
+    </div>
+    
+    <ul class="nav-links mt-4">
+      <li>
+        <a href="index.html" class="nav-item">
+          <i class="fa-solid fa-chart-line"></i> Dashboard
+        </a>
+      </li>
+      <li>
+        <a href="inventory.html" class="nav-item active">
+          <i class="fa-solid fa-box-open"></i> Inventory
+        </a>
+      </li>
+      <li>
+        <a href="adjustment.html" class="nav-item">
+          <i class="fa-solid fa-sliders"></i> Stock Adjustment
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    
+    <div class="header">
+      <h1>Inventory Management</h1>
+      <button class="btn-3d btn-primary" id="openAddModalBtn"><i class="fa-solid fa-plus"></i> Add Product</button>
+    </div>
+
+    <!-- Actions & Filters -->
+    <div class="filter-bar">
+      <div class="search-box">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" class="input-3d" placeholder="Search by name or SKU...">
+      </div>
+
+      <div class="flex gap-4">
+        <!-- Custom 3D Dropdown -->
+        <div class="dropdown-container" id="categoryFilter">
+          <button class="btn-3d reason-btn" id="categoryBtn">
+            <i class="fa-solid fa-filter text-muted"></i> 
+            <span id="selectedCategory" class="category-label">All Categories</span>
+          </button>
+          <div class="dropdown-menu adj-dropdown-menu">
+            <div class="dropdown-item active" data-val="All Categories">All Categories</div>
+            <div class="dropdown-item" data-val="Electronics">Electronics</div>
+            <div class="dropdown-item" data-val="Furniture">Furniture</div>
+            <div class="dropdown-item" data-val="Accessories">Accessories</div>
+          </div>
+        </div>
+
+        <button class="btn-3d"><i class="fa-solid fa-download"></i> Export</button>
+      </div>
+    </div>
+
+    <!-- Inventory Table -->
+    <div class="table-container">
+      <table class="table-3d">
+        <thead>
+          <tr>
+            <th>Product <i class="fa-solid fa-arrow-up th-sort-icon"></i></th>
+            <th>SKU</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th>Location</th>
+            <th>Last Updated</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="inventoryTableBody">
+          <!-- Data will be loaded dynamically -->
+        </tbody>
+      </table>
+      
+      <div class="flex justify-between mt-4 table-footer">
+        <span>Showing 5 of 6 products (Wireless Mouse omitted for brevity)</span>
+        <span>Total stock units: 680</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add New Product Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal-3d">
+      <div class="modal-header">
+        <h2 class="modal-title">Add New Product</h2>
+        <button class="modal-close" id="closeModalBtn" title="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <div class="modal-body">
+        <form id="addProductForm">
+          <div class="form-group">
+            <label>SKU <span class="required">*</span></label>
+            <input type="text" id="productSku" class="input-3d" placeholder="e.g., WH-001" required>
+          </div>
+
+          <div class="form-group">
+            <label>Product Name <span class="required">*</span></label>
+            <input type="text" id="productName" class="input-3d" placeholder="e.g., Laptop Computer" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Category <span class="required">*</span></label>
+            <div class="dropdown-container w-100" id="modalCategoryDropdown">
+              <input type="hidden" id="productCategory" required>
+              <button class="input-3d flex justify-between align-center reason-btn" type="button" id="modalCategoryBtn">
+                <span id="selectedModalCategory" class="text-muted">Select Category...</span>
+                <i class="fa-solid fa-chevron-down text-muted"></i>
+              </button>
+              <div class="dropdown-menu adj-dropdown-menu">
+                <div class="dropdown-item" data-val="Electronics">Electronics</div>
+                <div class="dropdown-item" data-val="Accessories">Accessories</div>
+                <div class="dropdown-item" data-val="Furniture">Furniture</div>
+                <div class="dropdown-item" data-val="Cables">Cables</div>
+                <div class="dropdown-item" data-val="Other">Other</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Quantity <span class="required">*</span></label>
+              <input type="number" id="inventoryQuantity" class="input-3d" value="0" placeholder="0" title="Inventory quantity" required>
+            </div>
+            <div class="form-group">
+              <label>Reorder Level <span class="required">*</span></label>
+              <input type="number" id="reorderLevel" class="input-3d" value="10" placeholder="10" title="Reorder level" required>
+            </div>
+          </div>
+          
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Maximum Stock</label>
+              <input type="number" id="maximumStock" class="input-3d" value="100" placeholder="100" title="Maximum stock">
+            </div>
+            <div class="form-group">
+              <label>Warehouse Location <span class="required">*</span></label>
+              <div class="dropdown-container w-100" id="modalLocationDropdown">
+                <input type="hidden" id="warehouseLocation" required>
+                <button class="input-3d flex justify-between align-center reason-btn" type="button" id="modalLocationBtn">
+                  <span id="selectedModalLocation" class="text-muted">Select Location...</span>
+                  <i class="fa-solid fa-chevron-down text-muted"></i>
+                </button>
+                <div class="dropdown-menu adj-dropdown-menu">
+                  <div class="dropdown-item" data-val="Shelf A1">Shelf A1</div>
+                  <div class="dropdown-item" data-val="Shelf B2">Shelf B2</div>
+                  <div class="dropdown-item" data-val="Shelf E2">Shelf E2</div>
+                  <div class="dropdown-item" data-val="Drawer C1">Drawer C1</div>
+                  <div class="dropdown-item" data-val="Shelf D3">Shelf D3</div>
+                  <div class="dropdown-item" data-val="Other">Other</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <input type="hidden" id="productDescription" value="" />
+          <input type="hidden" id="productPrice" value="0.00" />
+          <input type="hidden" id="supplierId" value="1" />
+        </form>
+      </div>
+      
+      <div class="flex justify-between modal-actions">
+        <button class="btn-3d modal-btn" id="cancelModalBtn">Cancel</button>
+        <button class="btn-3d btn-primary modal-btn modal-btn-submit" id="submitAddProduct">Add Product</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WMS Dashboard - 3D Interface</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar">
+    <div class="logo">
+      <div class="logo-icon"><i class="fa-solid fa-cube"></i></div>
+      WMS
+    </div>
+    
+    <ul class="nav-links mt-4">
+      <li>
+        <a href="index.html" class="nav-item active">
+          <i class="fa-solid fa-chart-line"></i> Dashboard
+        </a>
+      </li>
+      <li>
+        <a href="inventory.html" class="nav-item">
+          <i class="fa-solid fa-box-open"></i> Inventory
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-item">
+          <i class="fa-solid fa-sliders"></i> Stock Adjustment
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    <div class="header">
+      <h1>Dashboard Overview</h1>
+      <button class="btn-3d btn-primary" id="addBtn"><i class="fa-solid fa-plus"></i> Quick Add</button>
+    </div>
+
+    <!-- Summary Widgets Grid -->
+    <div class="widgets-grid">
+      <div class="card-3d">
+        <div class="flex justify-between align-center mb-2 widget-header">
+          <div class="icon-box icon-blue"><i class="fa-solid fa-box"></i></div>
+          <span class="text-success"><i class="fa-solid fa-arrow-trend-up"></i> +12%</span>
+        </div>
+        <p class="widget-label">Total Products</p>
+        <h2 class="widget-value">245</h2>
+      </div>
+
+      <div class="card-3d">
+        <div class="flex justify-between align-center mb-2 widget-header">
+          <div class="icon-box icon-green"><i class="fa-solid fa-cart-shopping"></i></div>
+          <span class="text-success"><i class="fa-solid fa-arrow-trend-up"></i> +8%</span>
+        </div>
+        <p class="widget-label">Total Stock Units</p>
+        <h2 class="widget-value">680</h2>
+      </div>
+
+      <div class="card-3d card-alert">
+        <div class="flex justify-between align-center mb-2 widget-header">
+          <div class="icon-box icon-orange"><i class="fa-triangle-exclamation fa-solid"></i></div>
+          <span class="text-danger"><i class="fa-solid fa-bolt"></i> Action Required</span>
+        </div>
+        <p class="widget-label">Low Stock Alerts</p>
+        <h2 class="widget-value">2</h2>
+      </div>
+
+      <div class="card-3d">
+        <div class="flex justify-between align-center mb-2 widget-header">
+          <div class="icon-box icon-purple"><i class="fa-solid fa-dollar-sign"></i></div>
+          <span class="text-success"><i class="fa-solid fa-arrow-trend-up"></i> +15%</span>
+        </div>
+        <p class="widget-label">Estimated Value</p>
+        <h2 class="widget-value">$102K</h2>
+      </div>
+    </div>
+
+    <!-- Alert Section -->
+    <div class="card-3d card-low-stock">
+      <h3 class="alert-title"><i class="fa-solid fa-triangle-exclamation"></i> Low Stock Alerts</h3>
+      <div class="flex justify-between alert-row">
+        <span>Office Chair (WH-002)</span>
+        <span class="alert-value">Current: 12 / Min: 15</span>
+      </div>
+      <div class="flex justify-between">
+        <span>Standing Desk (WH-004)</span>
+        <span class="alert-value">Current: 8 / Min: 10</span>
+      </div>
+    </div>
+
+    <!-- Charts Placeholder Grid -->
+    <div class="grid-2">
+      <div class="card-3d chart-card">
+        <h3 class="chart-title">Stock Trend</h3>
+        <div class="chart-placeholder">
+          <!-- Placeholder Mockup for Chart -->
+          <svg class="chart-svg" preserveAspectRatio="none" viewBox="0 0 100 100">
+             <path d="M0,80 Q20,70 40,80 T80,60 T100,30 L100,100 L0,100 Z" fill="rgba(37,99,235,0.1)" />
+             <path d="M0,80 Q20,70 40,80 T80,60 T100,30" fill="none" stroke="var(--primary-color)" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+      
+      <div class="card-3d chart-card">
+        <h3 class="chart-title">Stock by Category</h3>
+        <div class="chart-donut-wrap">
+          <div class="chart-donut"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+  
+  <script src="script.js"></script>
+</body>
+</html>
